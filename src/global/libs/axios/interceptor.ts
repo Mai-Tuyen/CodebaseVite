@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type AxiosInstance, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import { getLocalStorage, setLocalStorage } from '@/global/libs/localStorage'
+import { toastCatchError } from '@/global/utils/toast'
 export interface ConsoleError {
   status: number
   data: unknown
@@ -67,5 +68,10 @@ export const errorInterceptor = async (error: AxiosError, axiosInstance: AxiosIn
       return Promise.reject(refreshError)
     }
   }
+
+  if (error?.response?.status !== 401) {
+    toastCatchError(error)
+  }
+
   return Promise.reject(error) // For all other errors, return the error as is.
 }

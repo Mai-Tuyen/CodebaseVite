@@ -6,8 +6,8 @@ const axiosRequestConfig: AxiosRequestConfig = {
   responseType: 'json',
   headers: {
     'Access-Control-Allow-Origin': '*'
-  },
-  withCredentials: true
+  }
+  // withCredentials: true
 }
 
 const api: AxiosInstance = axios.create(axiosRequestConfig)
