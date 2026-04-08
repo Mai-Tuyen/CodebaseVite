@@ -1,7 +1,8 @@
 import { lazy } from 'react'
 import type { Route } from '@/global/type'
+import { exampleRoutes } from '@/features/example/router'
 
-export const routes: Route[] = [
+export const globalRoutes: Route[] = [
   {
     key: 'home',
     path: '/',
@@ -15,6 +16,8 @@ export const routes: Route[] = [
     public: true
   }
 ]
+
+const routes = [...globalRoutes, ...exampleRoutes]
 
 export const privateRoutes: Route[] = routes.filter((route) => !route.public)
 export const publicRoutes: Route[] = routes.filter((route) => route.public)

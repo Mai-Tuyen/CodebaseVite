@@ -1,37 +1,45 @@
-import LoginPage from '@/features/auth/views/login'
-import NotFound from '@/global/components/NotFound'
+import NotFound from '@/global/components/error/NotFound'
+import ErrorBoundaryProvider from '@/global/providers/ErrorBoundary'
+import TanstackQueryProvider from '@/global/providers/TanstackQueryProvider'
 import { privateRoutes, publicRoutes } from '@/global/routers'
 import PrivateRoute from '@/global/routers/PrivateRoute'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import AppLayout from '@/global/layout/AppLayout'
 function App() {
+  // const user = getLocalStorage<User>('user')
+
   return (
     <BrowserRouter>
-      <Routes>
-        {/* private routes */}
-        {/* <Route path='/' element={accessToken ? <AppLayout /> : <Navigate to='/auth/login' />}> */}
-        <Route>
-          {privateRoutes.map((route) => {
-            return (
-              <Route
-                key={route.key}
-                path={route.path}
-                element={
-                  <PrivateRoute>
-                    <route.component />
-                  </PrivateRoute>
-                }
-              />
-            )
-          })}
-        </Route>
-        {/* public routes */}
-        <Route>
-          {publicRoutes.map((route) => {
-            return <Route key={route.key} path={route.path} element={<route.component />} />
-          })}
-        </Route>
-        <Route path='*' element={<NotFound />} />
-      </Routes>
+      <ErrorBoundaryProvider>
+        <TanstackQueryProvider>
+          <Routes>
+            {/* private routes */}
+            {/* <Route path='/' element={user.id ? <AppLayout /> : <Navigate to='/auth/login' />}> */}
+            <Route path='/' element={<AppLayout />}>
+              {privateRoutes.map((route) => {
+                return (
+                  <Route
+                    key={route.key}
+                    path={route.path}
+                    element={
+                      <PrivateRoute>
+                        <route.component />
+                      </PrivateRoute>
+                    }
+                  />
+                )
+              })}
+            </Route>
+            {/* public routes */}
+            <Route>
+              {publicRoutes.map((route) => {
+                return <Route key={route.key} path={route.path} element={<route.component />} />
+              })}
+            </Route>
+            <Route path='*' element={<NotFound />} />
+          </Routes>
+        </TanstackQueryProvider>
+      </ErrorBoundaryProvider>
     </BrowserRouter>
   )
 }
