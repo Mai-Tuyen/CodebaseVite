@@ -6,6 +6,6 @@ export const exampleRoutes: Route[] = [
     key: 'example',
     path: '/example',
     component: lazy(() => import('@/features/example/views')),
-    public: true
+    public: false
   }
 ]

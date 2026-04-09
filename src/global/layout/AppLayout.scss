@@ -1,0 +1,87 @@
+.layout-layout .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 16px;
+}
+
+.layout-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #4561ed;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(26, 28, 28, 0.08);
+}
+
+.layout-brand-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.layout-brand-subtitle {
+  display: block;
+  font-size: 10px;
+  color: #8c8c8c;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.layout-menu {
+  background: transparent;
+  padding-inline: 8px;
+}
+
+.layout-menu .ant-menu-item {
+  border-radius: 8px;
+  margin-inline: 4px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  transform-origin: left center;
+}
+
+.layout-menu .ant-menu-item:hover {
+  z-index: 2;
+}
+
+.layout-menu .ant-menu-item-selected {
+  background: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(26, 28, 28, 0.12);
+  font-weight: 700;
+}
+
+.layout-sider-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid #e8e8e8;
+  display: grid;
+  gap: 10px;
+}
+
+.layout-logout-btn {
+  justify-content: flex-start;
+}
+
+.layout-header {
+  border-radius: 12px;
+}
+
+.layout-collapse-btn {
+  font-size: 16px;
+}
+
+.layout-content {
+  box-shadow: 0 8px 24px rgba(26, 28, 28, 0.06);
+}
