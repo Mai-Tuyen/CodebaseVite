@@ -34,7 +34,7 @@ export default function AppLayout() {
   }, [pathname])
 
   return (
-    <Layout className='layout-layout' style={{ minHeight: '100vh', background: '#fafafa' }}>
+    <Layout className='layout-layout' style={{ minHeight: '100vh', background: '#f2f4f7' }}>
       <Sider
         collapsible
         trigger={null}
@@ -85,7 +85,7 @@ export default function AppLayout() {
 
       <Layout
         style={{
-          background: '#fafafa',
+          background: '#f2f4f7',
           marginLeft: currentSiderWidth,
           transition: 'margin-left 0.2s ease'
         }}
