@@ -14,3 +14,8 @@ body {
   min-height: 100vh;
   width: 100%;
 }
+
+@theme {
+  --color-primary: #4561ed;
+  --color-primary-hover: #354ecc;
+}
