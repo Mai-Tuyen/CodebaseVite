@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Button, Form, Input, message } from 'antd'
 import bgLogin from '@/global/assets/bg-login.jpg'
+import { useNavigate } from 'react-router-dom'
 import './Login.scss'
 
 type LoginFormValues = {
@@ -16,11 +17,13 @@ type SignUpFormValues = {
 }
 
 const Login = () => {
+  const navigate = useNavigate()
   const [isSignup, setIsSignup] = useState(false)
   const [messageApi, contextHolder] = message.useMessage()
 
   const handleLoginSubmit = (values: LoginFormValues) => {
     messageApi.success(`Welcome back, ${values.email}!`)
+    navigate('/')
   }
 
   const handleSignUpSubmit = (values: SignUpFormValues) => {
