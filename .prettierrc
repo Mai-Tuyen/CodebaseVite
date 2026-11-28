@@ -5,9 +5,9 @@
   "tabWidth": 2,
   "endOfLine": "auto",
   "useTabs": false,
-  "singleQuote": true,
+  "singleQuote": false,
   "printWidth": 120,
-  "jsxSingleQuote": true,
+  "jsxSingleQuote": false,
   "plugins": ["prettier-plugin-tailwindcss"],
   "tailwindStylesheet": "./src/global/index.css"
 }
