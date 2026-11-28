@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react"
 
 const MOBILE_BREAKPOINT = 768
 
@@ -11,10 +11,10 @@ export function useIsMobile() {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
     }
 
-    mediaQuery.addEventListener('change', onChange)
+    mediaQuery.addEventListener("change", onChange)
     onChange()
 
-    return () => mediaQuery.removeEventListener('change', onChange)
+    return () => mediaQuery.removeEventListener("change", onChange)
   }, [])
 
   return !!isMobile

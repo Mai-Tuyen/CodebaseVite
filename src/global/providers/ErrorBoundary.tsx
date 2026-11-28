@@ -1,6 +1,6 @@
-import ErrorFallback from '@/global/components/error/ErrorFallback'
-import { QueryErrorResetBoundary } from '@tanstack/react-query'
-import { ErrorBoundary } from 'react-error-boundary'
+import ErrorFallback from "@/global/components/error/ErrorFallback"
+import { QueryErrorResetBoundary } from "@tanstack/react-query"
+import { ErrorBoundary } from "react-error-boundary"
 
 export default function ErrorBoundaryProvider({ children }: { children: React.ReactNode }) {
   return (

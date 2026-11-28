@@ -1,4 +1,4 @@
-import type { FunctionComponent, LazyExoticComponent } from 'react'
+import type { FunctionComponent, LazyExoticComponent } from "react"
 
 export type Route = {
   key: string

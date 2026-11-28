@@ -1,4 +1,5 @@
-import { toast } from 'react-toastify'
+import type { AxiosError } from "axios"
+import { toast } from "react-toastify"
 
 export const toastSuccess = (message: string, duration: number = 3000) => {
   toast.success(message, {
@@ -6,8 +7,8 @@ export const toastSuccess = (message: string, duration: number = 3000) => {
   })
 }
 
-export const toastCatchError = (error: any, duration: number = 3000) => {
-  toast.error(error.response.data.message, {
+export const toastCatchError = (error: unknown, duration: number = 3000) => {
+  toast.error((error as AxiosError<{ message: string }>)?.response?.data?.message, {
     autoClose: duration
   })
 }

@@ -1,18 +1,18 @@
-import { lazy } from 'react'
-import type { Route } from '@/global/type'
-import { exampleRoutes } from '@/features/example/router'
+import { lazy } from "react"
+import type { Route } from "@/global/type"
+import { exampleRoutes } from "@/features/example/router"
 
 export const globalRoutes: Route[] = [
   {
-    key: 'home',
-    path: '/',
-    component: lazy(() => import('@/features/home/views')),
+    key: "home",
+    path: "/",
+    component: lazy(() => import("@/features/home/views")),
     public: false
   },
   {
-    key: 'login',
-    path: '/auth/login',
-    component: lazy(() => import('@/features/auth/views/login')),
+    key: "login",
+    path: "/auth/login",
+    component: lazy(() => import("@/features/auth/views/login")),
     public: true
   }
 ]

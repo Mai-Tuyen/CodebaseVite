@@ -1,11 +1,11 @@
-import { Link, useLocation } from 'react-router-dom'
-import { ChevronRight, EllipsisVertical, Mail, PanelLeftClose, PanelLeftOpen, Plus, Search } from 'lucide-react'
-import { cn } from '@/global/utils/cn'
-import { shellUser } from '@/global/layout/shellUser'
-import { sidebarItems, type NavBadge, type NavMainItem, type NavSubItem } from '@/global/layout/Sidebar/sidebarItems'
-import { Avatar, AvatarFallback } from '@/global/components/ui/avatar'
-import { Button } from '@/global/components/ui/button'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/global/components/ui/collapsible'
+import { Link, useLocation } from "react-router-dom"
+import { ChevronRight, EllipsisVertical, Mail, PanelLeftClose, PanelLeftOpen, Plus, Search } from "lucide-react"
+import { cn } from "cn"
+import { shellUser } from "@/global/layout/shellUser"
+import { sidebarItems, type NavBadge, type NavMainItem, type NavSubItem } from "@/global/layout/Sidebar/sidebarItems"
+import { Avatar, AvatarFallback } from "@/global/components/ui/avatar"
+import { Button } from "@/global/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/global/components/ui/collapsible"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +14,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/global/components/ui/dropdown-menu'
+} from "@/global/components/ui/dropdown-menu"
 import {
   Sidebar as SidebarRoot,
   SidebarContent,
@@ -31,12 +31,12 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem
-} from '@/global/components/ui/sidebar'
+} from "@/global/components/ui/sidebar"
 
 const badgeLabel: Record<NavBadge, string> = {
-  new: 'New',
-  updated: 'Updated',
-  soon: 'Soon'
+  new: "New",
+  updated: "Updated",
+  soon: "Soon"
 }
 
 function isPathActive(pathname: string, url: string) {
@@ -44,7 +44,7 @@ function isPathActive(pathname: string, url: string) {
 }
 
 function hasSubItems(item: NavMainItem): item is NavMainItem & { subItems: NavSubItem[] } {
-  return 'subItems' in item && Array.isArray(item.subItems)
+  return "subItems" in item && Array.isArray(item.subItems)
 }
 
 function BrandMark() {
@@ -64,8 +64,8 @@ function NavBadgePill({ badge }: { badge: NavBadge }) {
   return (
     <SidebarMenuBadge
       className={cn(
-        'h-4 min-w-0 rounded-full px-1.5 text-[10px] font-medium',
-        badge === 'soon' ? 'bg-muted text-muted-foreground' : 'bg-emerald-500/15 text-emerald-400'
+        "h-4 min-w-0 rounded-full px-1.5 text-[10px] font-medium",
+        badge === "soon" ? "bg-muted text-muted-foreground" : "bg-emerald-500/15 text-emerald-400"
       )}
     >
       {badgeLabel[badge]}
@@ -112,7 +112,7 @@ function SidebarLinkItem({ item, pathname }: { item: NavMainItem & { url: string
         isActive={active}
         tooltip={item.title}
         disabled={item.disabled}
-        className={cn('text-sidebar-foreground/70', item.badge && 'pr-16')}
+        className={cn("text-sidebar-foreground/70", item.badge && "pr-16")}
         render={
           item.disabled ? undefined : item.newTab ? (
             <a href={item.url} target='_blank' rel='noreferrer' />
@@ -173,9 +173,9 @@ function SidebarParentItem({ item, pathname }: { item: NavMainItem & { subItems:
 
 function SidebarCollapseButton() {
   const { state, toggleSidebar } = useSidebar()
-  const isCollapsed = state === 'collapsed'
+  const isCollapsed = state === "collapsed"
   const Icon = isCollapsed ? PanelLeftOpen : PanelLeftClose
-  const label = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'
+  const label = isCollapsed ? "Expand sidebar" : "Collapse sidebar"
 
   return (
     <Button
@@ -197,7 +197,7 @@ function SuggestionCard() {
     <div className='mx-2 rounded-xl border border-sidebar-border bg-card/70 p-3 text-left group-data-[collapsible=icon]:hidden'>
       <p className='text-sm font-medium text-sidebar-foreground'>Have something in mind?</p>
       <p className='mt-1 text-xs leading-relaxed text-muted-foreground'>
-        Suggest a feature or discuss custom work with me on{' '}
+        Suggest a feature or discuss custom work with me on{" "}
         <a
           href='https://x.com'
           target='_blank'
@@ -205,8 +205,8 @@ function SuggestionCard() {
           className='font-medium text-foreground underline-offset-2 hover:underline'
         >
           X
-        </a>{' '}
-        or by{' '}
+        </a>{" "}
+        or by{" "}
         <a
           href={`mailto:${shellUser.email}`}
           className='font-medium text-foreground underline-offset-2 hover:underline'
@@ -273,7 +273,7 @@ export default function Sidebar() {
             size='icon-sm'
             className='text-muted-foreground group-data-[collapsible=icon]:hidden'
             aria-label='Search'
-            onClick={() => document.getElementById('layout-search')?.focus()}
+            onClick={() => document.getElementById("layout-search")?.focus()}
           >
             <Search />
           </Button>

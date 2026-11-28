@@ -40,7 +40,7 @@ export default defineConfig([
           tabWidth: 2,
           endOfLine: "auto",
           useTabs: false,
-          singleQuote: true,
+          singleQuote: false,
           printWidth: 120,
           jsxSingleQuote: true,
         },

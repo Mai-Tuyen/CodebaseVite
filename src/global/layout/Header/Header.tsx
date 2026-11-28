@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Bell, Moon, Search, Settings, Sun } from 'lucide-react'
-import { shellUser } from '@/global/layout/shellUser'
-import { Avatar, AvatarFallback } from '@/global/components/ui/avatar'
-import { Button } from '@/global/components/ui/button'
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import { Bell, Moon, Search, Settings, Sun } from "lucide-react"
+import { shellUser } from "@/global/layout/shellUser"
+import { Avatar, AvatarFallback } from "@/global/components/ui/avatar"
+import { Button } from "@/global/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,29 +12,29 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/global/components/ui/dropdown-menu'
-import { Input } from '@/global/components/ui/input'
-import { Kbd } from '@/global/components/ui/kbd'
-import { SidebarTrigger } from '@/global/components/ui/sidebar'
+} from "@/global/components/ui/dropdown-menu"
+import { Input } from "@/global/components/ui/input"
+import { Kbd } from "@/global/components/ui/kbd"
+import { SidebarTrigger } from "@/global/components/ui/sidebar"
 
 export default function Header() {
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"))
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
-        document.getElementById('layout-search')?.focus()
+        document.getElementById("layout-search")?.focus()
       }
     }
 
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
 
   const toggleTheme = () => {
-    const nextIsDark = !document.documentElement.classList.contains('dark')
-    document.documentElement.classList.toggle('dark', nextIsDark)
+    const nextIsDark = !document.documentElement.classList.contains("dark")
+    document.documentElement.classList.toggle("dark", nextIsDark)
     setIsDark(nextIsDark)
   }
 
@@ -60,7 +60,7 @@ export default function Header() {
           variant='ghost'
           size='icon'
           className='text-muted-foreground'
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           onClick={toggleTheme}
         >
           {isDark ? <Sun /> : <Moon />}

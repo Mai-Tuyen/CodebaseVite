@@ -1,10 +1,10 @@
-import NotFound from '@/global/components/error/NotFound'
-import ErrorBoundaryProvider from '@/global/providers/ErrorBoundary'
-import TanstackQueryProvider from '@/global/providers/TanstackQueryProvider'
-import { privateRoutes, publicRoutes } from '@/global/routers'
-import PrivateRoute from '@/global/routers/PrivateRoute'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import AppLayout from '@/global/layout/AppLayout'
+import NotFound from "@/global/components/error/NotFound"
+import ErrorBoundaryProvider from "@/global/providers/ErrorBoundary"
+import TanstackQueryProvider from "@/global/providers/TanstackQueryProvider"
+import { privateRoutes, publicRoutes } from "@/global/routers"
+import PrivateRoute from "@/global/routers/PrivateRoute"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import AppLayout from "@/global/layout/AppLayout"
 function App() {
   // const user = getLocalStorage<User>('user')
 

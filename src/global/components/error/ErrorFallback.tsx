@@ -1,5 +1,5 @@
-import type { FallbackProps } from 'react-error-boundary'
-import { Link } from 'react-router-dom'
+import type { FallbackProps } from "react-error-boundary"
+import { Link } from "react-router-dom"
 
 export default function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   return (
@@ -7,7 +7,7 @@ export default function ErrorFallback({ error, resetErrorBoundary }: FallbackPro
       <div className='max-w-md space-y-6 text-center'>
         <h2 className='text-3xl font-semibold'>Something Went Wrong</h2>
         <p className='text-sm text-red-200'>
-          {error instanceof Error ? error.message || 'An unexpected error occurred' : 'An unexpected error occurred'}
+          {error instanceof Error ? error.message || "An unexpected error occurred" : "An unexpected error occurred"}
         </p>
       </div>
       <div className='mt-6 flex gap-4'>

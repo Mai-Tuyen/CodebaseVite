@@ -1,11 +1,11 @@
-import { errorInterceptor, requestInterceptor, successInterceptor } from '@/global/libs/axios/interceptor'
-import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios'
+import { errorInterceptor, requestInterceptor, successInterceptor } from "@/global/libs/axios/interceptor"
+import axios, { type AxiosInstance, type AxiosRequestConfig } from "axios"
 
 const axiosRequestConfig: AxiosRequestConfig = {
   baseURL: import.meta.env.VITE_BASE_URL_API,
-  responseType: 'json',
+  responseType: "json",
   headers: {
-    'Access-Control-Allow-Origin': '*'
+    "Access-Control-Allow-Origin": "*"
   }
   // withCredentials: true
 }

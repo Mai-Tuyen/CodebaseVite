@@ -1,5 +1,5 @@
 function isBrowser(): boolean {
-  return typeof window !== 'undefined'
+  return typeof window !== "undefined"
 }
 
 export function getLocalStorage<T = string>(key: string): T | null {
@@ -18,7 +18,7 @@ export function getLocalStorage<T = string>(key: string): T | null {
 export function setLocalStorage<T>(key: string, value: T): void {
   if (!isBrowser()) return
 
-  if (typeof value === 'string') {
+  if (typeof value === "string") {
     window.localStorage.setItem(key, value)
     return
   }
