@@ -1,11 +1,26 @@
+import type { CSSProperties } from 'react'
 import { Outlet } from 'react-router-dom'
+import Header from '@/global/layout/Header/Header'
+import Sidebar from '@/global/layout/Sidebar/Sidebar'
+import { SidebarInset, SidebarProvider } from '@/global/components/ui/sidebar'
+import { TooltipProvider } from '@/global/components/ui/tooltip'
 
-export default function Applayout() {
+const sidebarStyle = {
+  '--sidebar-width': '16rem'
+} as CSSProperties
+
+export default function AppLayout() {
   return (
-    <>
-      <div>Applayout</div>
-      <Outlet />
-      <div>Footer</div>
-    </>
+    <TooltipProvider>
+      <SidebarProvider style={sidebarStyle} className='bg-background text-left text-foreground'>
+        <Sidebar />
+        <SidebarInset className='h-svh min-h-0 overflow-hidden bg-background'>
+          <Header />
+          <div className='min-h-0 flex-1 overflow-auto'>
+            <Outlet />
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </TooltipProvider>
   )
 }
