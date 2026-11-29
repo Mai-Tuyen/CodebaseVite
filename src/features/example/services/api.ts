@@ -1,5 +1,5 @@
 import type { ListProductResponse } from "@/features/example/services/type"
-import { api } from "@/global/libs/axios"
+import { api } from "@/shared/libs/axios"
 
 export const getListProductAPI = async (): Promise<ListProductResponse> => {
   const response = await api.get<ListProductResponse>("/products", {

@@ -9,5 +9,5 @@
   "printWidth": 120,
   "jsxSingleQuote": false,
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/global/index.css"
+  "tailwindStylesheet": "./src/shared/index.css"
 }

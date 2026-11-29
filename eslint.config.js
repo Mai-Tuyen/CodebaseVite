@@ -24,7 +24,7 @@ export default defineConfig([
       "dist",
       "build",
       "public",
-      "src/global/assets",
+      "src/shared/assets",
       "vite.config.ts",
     ],
     plugins: {

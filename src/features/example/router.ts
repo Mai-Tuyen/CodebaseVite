@@ -1,4 +1,4 @@
-import type { Route } from "@/global/type"
+import type { Route } from "@/shared/type"
 import { lazy } from "react"
 
 export const exampleRoutes: Route[] = [
