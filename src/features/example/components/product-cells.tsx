@@ -1,4 +1,4 @@
-import type { ReactTable } from "@tanstack/react-table"
+import type { ReactTable, Row } from "@tanstack/react-table"
 import type { Product } from "@/features/example/services/type"
 import type { DataTableFeatures } from "@/shared/libs/data-table-features"
 import { Badge } from "@/shared/components/ui/badge"
@@ -20,6 +20,23 @@ export function ProductSelectHeader({ table }: { table: ReactTable<DataTableFeat
           />
         )
       }}
+    </table.Subscribe>
+  )
+}
+
+export function ProductSelectCell({ row }: { row: Row<DataTableFeatures, Product> }) {
+  const table = row.table as ReactTable<DataTableFeatures, Product, unknown>
+
+  return (
+    <table.Subscribe selector={(state) => state.rowSelection[row.id] === true}>
+      {(selected) => (
+        <Checkbox
+          checked={selected}
+          onCheckedChange={(checked) => row.toggleSelected(checked)}
+          onClick={(event) => event.stopPropagation()}
+          aria-label={`Select ${row.original.title}`}
+        />
+      )}
     </table.Subscribe>
   )
 }
