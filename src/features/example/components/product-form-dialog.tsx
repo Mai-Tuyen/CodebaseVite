@@ -37,8 +37,8 @@ export function ProductFormDialog({
   product?: Product
   onOpenChange: (open: boolean) => void
 }) {
-  const createProduct = useCreateProduct()
-  const updateProduct = useUpdateProduct()
+  const {mutateAsync: createProduct, isPending: isCreating} = useCreateProduct()
+  const {mutateAsync: updateProduct, isPending: isUpdating} = useUpdateProduct()
   const isEditing = product !== undefined
   const {
     register,
@@ -55,21 +55,18 @@ export function ProductFormDialog({
     reset(product ? toFormValues(product) : emptyValues)
   }, [open, product, reset])
 
-  const isSaving = createProduct.isPending || updateProduct.isPending
+  const isSaving = isCreating || isUpdating
 
   async function onSubmit(values: ProductFormValues) {
-    if (product) await updateProduct.mutateAsync({ product, values })
-    else await createProduct.mutateAsync(values)
+    if (product) await updateProduct({ product, values })
+    else await createProduct(values)
     onOpenChange(false)
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className='sm:max-w-lg'>
-        <form
-          className='grid max-h-[min(40rem,calc(100vh-2rem))] gap-4 overflow-y-auto'
-          onSubmit={handleSubmit(onSubmit)}
-        >
+      <DialogContent className='max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto sm:max-w-2xl'>
+        <form className='grid min-w-0 gap-4' onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
             <DialogTitle>{isEditing ? "Edit product" : "Add product"}</DialogTitle>
             <DialogDescription>
@@ -88,7 +85,7 @@ export function ProductFormDialog({
               <Textarea id='product-description' aria-invalid={!!errors.description} {...register("description")} />
               <FieldError errors={[errors.description]} />
             </Field>
-            <div className='grid gap-5 sm:grid-cols-2'>
+            <div className='grid min-w-0 gap-5 sm:grid-cols-2'>
               <FormTextField
                 id='product-category'
                 label='Category'
