@@ -1,7 +1,7 @@
 import type { ColumnDef, ReactTable } from "@tanstack/react-table"
 import { Pencil, Trash2 } from "lucide-react"
 import type { Product } from "@/features/example/services/type"
-import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header"
+import { DataTableColumnHeader } from "@/shared/components/data-table/data-table-column-header"
 import { AvailabilityBadge, ProductSelectCell, ProductSelectHeader } from "@/features/example/components/product-cells"
 import type { DataTableFeatures } from "@/shared/libs/data-table-features"
 import type { ColumnSelectOption } from "@/shared/libs/data-table-types"

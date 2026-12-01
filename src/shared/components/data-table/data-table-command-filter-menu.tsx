@@ -52,7 +52,7 @@ import {
   FacetedItemIndicator,
   FacetedList,
   FacetedTrigger,
-} from "@/components/ui/faceted";
+} from "@/shared/components/ui/faceted";
 import { Input } from "@/shared/components/ui/input";
 import {
   Popover,

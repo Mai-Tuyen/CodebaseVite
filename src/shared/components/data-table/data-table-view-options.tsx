@@ -22,7 +22,7 @@ import {
   FacetedItemIndicator,
   FacetedList,
   FacetedTrigger,
-} from "@/components/ui/faceted";
+} from "@/shared/components/ui/faceted";
 import { Settings2 } from "lucide-react";
 
 interface DataTableViewOptionsProps<

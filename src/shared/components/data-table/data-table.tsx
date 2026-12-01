@@ -23,7 +23,7 @@ import {
   getResultStatusText,
   getVisibleSelectedRows,
 } from "@/shared/libs/data-table-utils";
-import { DataTablePagination } from "@/components/data-table/data-table-pagination";
+import { DataTablePagination } from "@/shared/components/data-table/data-table-pagination";
 import { useDirection } from "@/shared/components/ui/direction";
 import {
   Table,

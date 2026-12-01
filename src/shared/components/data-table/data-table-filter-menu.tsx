@@ -40,7 +40,7 @@ import {
   FacetedList,
   FacetedTrigger,
   FacetedValue,
-} from "@/components/ui/faceted";
+} from "@/shared/components/ui/faceted";
 import { Input } from "@/shared/components/ui/input";
 import {
   Popover,
@@ -61,7 +61,7 @@ import {
   SortableItem,
   SortableItemHandle,
   SortableOverlay,
-} from "@/components/ui/sortable";
+} from "@/shared/components/ui/sortable";
 import { ListFilter, Trash2, GripVertical, ChevronsUpDown, CalendarIcon } from "lucide-react";
 
 const FILTER_SHORTCUT_KEY = "f";

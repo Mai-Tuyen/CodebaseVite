@@ -28,7 +28,7 @@ import {
   FacetedItemIndicator,
   FacetedList,
   FacetedTrigger,
-} from "@/components/ui/faceted";
+} from "@/shared/components/ui/faceted";
 import {
   Popover,
   PopoverContent,
@@ -48,7 +48,7 @@ import {
   SortableItem,
   SortableItemHandle,
   SortableOverlay,
-} from "@/components/ui/sortable";
+} from "@/shared/components/ui/sortable";
 import { ArrowDownUp, ChevronsUpDown, Trash2, GripVertical } from "lucide-react";
 
 const SORT_SHORTCUT_KEY = "s";

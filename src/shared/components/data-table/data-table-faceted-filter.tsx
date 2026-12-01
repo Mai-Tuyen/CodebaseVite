@@ -23,7 +23,7 @@ import {
   FacetedList,
   FacetedTrigger,
   FacetedValue,
-} from "@/components/ui/faceted";
+} from "@/shared/components/ui/faceted";
 import { Separator } from "@/shared/components/ui/separator";
 import { XCircle, PlusCircle } from "lucide-react";
 
